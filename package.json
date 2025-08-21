@@ -4,7 +4,7 @@
   "description": "InfoSec project for freeCodeCamp",
   "scripts": {
     "start": "node server.js",
-    "test": "mocha tests --ui tdd --timeout 10000 --reporter spec"
+    "test": "cross-env NODE_ENV=test mocha tests --ui tdd --timeout 10000 --reporter spec"
   },
   "dependencies": {
     "body-parser": "^1.15.2",
@@ -24,6 +24,8 @@
     "node",
     "express"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "cross-env": "^10.0.0"
+  }
 }
-
