@@ -57,10 +57,11 @@ app.use(function(req, res, next) {
 });
 
 //Start our server and tests!
-if (process.env.NODE_ENV !== 'test') {
+if (require.main === module) {
   const listener = app.listen(process.env.PORT || 3000, function () {
     console.log('Your app is listening on port ' + listener.address().port);
 
+    // FCC runner: solo si el entorno es test
     if (process.env.NODE_ENV === 'test') {
       console.log('Running Tests...');
       setTimeout(function () {
@@ -75,5 +76,6 @@ if (process.env.NODE_ENV !== 'test') {
   });
 }
 
-module.exports = app; //for testing
+module.exports = app; // for testing
+
 
